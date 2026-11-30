@@ -883,6 +883,7 @@
       showMsg('入力内容をご確認ください。');
       return;
     }
+    if (!goNext.sent && typeof window.fbq === 'function') { window.fbq('trackCustom', 'FormStep1'); goNext.sent = true; } // Meta Pixel: step 1 done, once per page view, no personal data
     showStep(2, true);
   }
   document.getElementById('next-btn').addEventListener('click', goNext);
