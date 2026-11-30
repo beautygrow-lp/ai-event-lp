@@ -32,6 +32,20 @@ images/       ogp.png(1200×630 ※仮) / instructor-saito.png / staff-takahashi
 gas/Code.gs   申込の受け口（GitHubには載せない。.gitignore で除外済み）
 ```
 
+## DM直送チラシ用の申込フォーム（entry.html）
+
+チラシの二次元コードから開く「申込欄だけ」のページ。広告用LP（index.html）とは別URL。
+
+```
+https://beautygrow-lp.github.io/ai-event-lp/entry.html?utm_source=dm&utm_medium=flyer&utm_campaign=ai1201&utm_content=form
+```
+
+- 申込の送り先は index.html と同じGAS・同じシート。会場の定員（各回10名）はLP経由とチラシ経由を合わせて数える
+- シートの utm_medium が `flyer` の行がチラシ経由（URLにutmがなくても既定値で flyer が入る）
+- 検索にはのせない（noindex）。Metaピクセルは入れていない（thanks.html でも Lead を送らない）
+- 日程（SESSIONS）・特典（bonus.js）は index.html・gas/Code.gs とそろえる。日程を変えたら3ファイルとも直す
+- 動作確認は末尾に `&test=1` を付けて送信（シートに「テスト」で記録、定員に数えない）
+
 ---
 
 ## 1. 【 】の差し込み一覧

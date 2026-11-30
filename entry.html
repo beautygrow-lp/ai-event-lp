@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Form-only page for the direct-mail flyer QR code. Reached only from the flyer, so keep it out of search. -->
+<meta name="robots" content="noindex, nofollow">
+<title>お申し込みフォーム｜美容師のための業務効率化AI講習｜主催：株式会社Beauty Grow</title>
+<meta name="description" content="美容師のための業務効率化AI講習（参加無料・全6日程）のお申し込みフォームです。">
+<!-- No Meta Pixel here: flyer traffic is not ad traffic. thanks.html sends Lead only for LP submits. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  /* Same palette as index.html / the flyer: navy / off-white / mustard / grey + white */
+  :root {
+    --navy: #2F3A56;
+    --off: #F1EEE9;
+    --mustard: #F2C46D;
+    --grey: #6B7280;
+    --white: #FFFFFF;
+    --line-on-off: rgba(47, 58, 86, .18);
+    --serif: "Shippori Mincho", "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "游ゴシック体", "Yu Gothic", "游ゴシック", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--off); color: var(--navy); font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.8; }
+  a { color: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* Header (same look as the flyer's top band) */
+  .head { background: var(--navy); color: var(--off); padding: 18px 0 26px; }
+  .head-org { margin: 0 0 14px; font-size: 12px; opacity: .8; text-align: right; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .tags li { font-size: 12px; font-weight: 700; border: 1px solid var(--off); border-radius: 2px; padding: 1px 8px; }
+  .tags li.free { background: var(--mustard); border-color: var(--mustard); color: var(--navy); }
+  h1 { font-family: var(--serif); font-weight: 600; letter-spacing: .05em; font-size: clamp(24px, 7vw, 30px); line-height: 1.5; margin: 0 0 6px; word-break: keep-all; overflow-wrap: anywhere; }
+  .head-sub { margin: 0; font-size: 15px; font-weight: 700; }
+
+  /* Event summary */
+  .summary { margin: 20px 0 0; background: var(--white); border: 1px solid var(--line-on-off); border-radius: 4px; padding: 6px 16px; }
+  .summary dl { margin: 0; }
+  .summary .row { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; padding: 10px 0; font-size: 14px; line-height: 1.6; }
+  .summary .row + .row { border-top: 1px solid var(--line-on-off); }
+  .summary dt { font-weight: 700; color: var(--grey); }
+  .summary dd { margin: 0; }
+  .summary small { display: block; color: var(--grey); font-size: 12px; }
+
+  /* Bonus */
+  .bonus { margin: 16px 0 0; background: var(--navy); color: var(--off); border-radius: 2px; padding: 16px; }
+  .bonus p { margin: 0; }
+  .bonus-label { font-size: 12px; font-weight: 700; }
+  .bonus-label span { background: linear-gradient(transparent 86%, var(--mustard) 86%); }
+  .bonus-name { font-family: var(--serif); font-weight: 600; letter-spacing: .05em; font-size: 19px; line-height: 1.5; margin: 4px 0 !important; word-break: keep-all; overflow-wrap: anywhere; }
+  .bonus-desc { font-size: 13px; opacity: .9; }
+
+  /* Form */
+  main { padding: 24px 0 40px; }
+  .form-card { background: var(--white); border: 1px solid var(--line-on-off); border-radius: 4px; padding: 22px 16px; }
+  .form-title { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .05em; margin: 0 0 4px; }
+  .form-intro { margin: 0 0 18px; font-size: 13px; color: var(--grey); }
+  .field { margin-bottom: 20px; }
+  .field > label, .field > .label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+  .req, .opt-badge { font-size: 11px; border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; font-weight: 700; }
+  .req { background: var(--navy); color: var(--white); }
+  .opt-badge { background: var(--off); color: var(--grey); }
+  .hint { display: block; font-size: 12px; color: var(--grey); margin-top: 4px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; font-size: 16px; padding: 12px 14px; border: 1px solid rgba(47, 58, 86, .35); border-radius: 4px;
+    background: var(--white); color: var(--navy); font-family: inherit; -webkit-appearance: none; appearance: none;
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .radios { display: grid; gap: 8px; }
+  .radios.cols2 { grid-template-columns: 1fr 1fr; }
+  .radios label, .consent label { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(47, 58, 86, .35); border-radius: 4px; padding: 12px 14px; cursor: pointer; font-weight: 400; background: var(--white); }
+  .radios label:has(input:checked) { border-color: var(--navy); background: var(--off); font-weight: 700; }
+  .radios input, .consent input { width: 20px; height: 20px; accent-color: var(--navy); flex-shrink: 0; margin: 0; }
+  .radios .sub { display: block; font-size: 12px; color: var(--grey); font-weight: 400; }
+  .consent label { align-items: flex-start; font-size: 13px; line-height: 1.6; }
+  .consent input { margin-top: 2px; }
+  .field.has-error input[type="text"], .field.has-error input[type="email"], .field.has-error input[type="tel"],
+  .field.has-error .radios label, .field.has-error.consent label { border: 2px solid var(--mustard); }
+  .err { display: none; color: var(--navy); font-size: 13px; margin: 6px 0 0; font-weight: 700; }
+  .err::before { content: ""; display: inline-block; width: 4px; height: 1em; background: var(--mustard); margin-right: 6px; vertical-align: -2px; }
+  .field.has-error .err { display: block; }
+  .form-msg { margin: 0 0 14px; padding: 12px 14px; border-left: 4px solid var(--mustard); background: var(--off); font-size: 14px; font-weight: 700; display: none; }
+  .form-msg.is-show { display: block; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px;
+    border: 0; border-radius: 4px; background: var(--mustard); color: var(--navy);
+    font-family: var(--sans); font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  .btn[disabled] { background: var(--grey); color: var(--white); cursor: not-allowed; }
+  .closed-msg { text-align: center; padding: 18px; background: var(--off); font-weight: 700; }
+  .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+  .test-banner { position: sticky; top: 0; z-index: 60; background: var(--mustard); color: var(--navy); text-align: center; font-size: 13px; font-weight: 700; padding: 6px 12px; }
+
+  .dm-note { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--line-on-off); border-radius: 4px; font-size: 13px; color: var(--grey); text-align: center; }
+  .dm-note strong { color: var(--navy); }
+  .more { display: block; text-align: center; margin: 18px 0 0; font-size: 13px; color: var(--grey); }
+
+  footer { background: var(--navy); color: var(--off); padding: 22px 0 26px; font-size: 12px; text-align: center; }
+  footer p { margin: 3px 0; }
+  footer .org { font-size: 13px; font-weight: 700; }
+  footer .org-detail { opacity: .8; word-break: keep-all; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="test-banner" id="test-banner" hidden>テスト送信モードです（申込はテストとして記録されます）</div>
+
+<header class="head">
+  <div class="wrap">
+    <p class="head-org">主催：株式会社Beauty Grow</p>
+    <ul class="tags">
+      <li class="free">参加無料</li>
+      <li>オンライン・顔出しなしOK</li>
+      <li>会場参加も可（東京・南青山）</li>
+      <li>途中参加OK</li>
+    </ul>
+    <h1>美容師のための<br>業務効率化AI講習</h1>
+    <p class="head-sub">お申し込みフォーム（入力1分）</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="summary">
+      <dl>
+        <div class="row"><dt>日時</dt><dd><span id="summary-dates">12/8（火）・12/22（火）・1/13（水）・1/26（火）・2/9（火）・2/24（水）</span><small>各回19:00〜21:00・同じ内容です（途中参加OK）</small></dd></div>
+        <div class="row"><dt>参加方法</dt><dd>オンライン（顔出し不要）または会場<small>会場：Beauty Grow本社（予定）東京都港区南青山1-15-9 第45興和ビル 8F／各回10名・先着順</small></dd></div>
+        <div class="row"><dt>参加費</dt><dd>無料</dd></div>
+        <div class="row"><dt>持ち物</dt><dd>パソコン</dd></div>
+        <div class="row"><dt>締切</dt><dd>各回の前日まで</dd></div>
+      </dl>
+    </div>
+
+    <!-- Bonus: name and text come from bonus.js (one place to edit) -->
+    <div class="bonus">
+      <p class="bonus-label"><span>申込特典</span></p>
+      <p class="bonus-name" data-bonus="name"></p>
+      <p class="bonus-desc" data-bonus="desc"></p>
+    </div>
+
+    <div aria-hidden="true" style="height:24px"></div>
+
+    <div class="form-card" id="form-card">
+      <h2 class="form-title">お申し込み</h2>
+      <p class="form-intro">送信後、ご入力のメールアドレスに確認メールをお送りします。</p>
+
+      <div class="closed-msg" id="closed-msg" hidden>お申し込みの受付は終了しました。</div>
+
+      <form id="entry-form" novalidate>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+
+        <div class="field" data-field="session">
+          <span class="label">参加する日程<span class="req">必須</span></span>
+          <div class="radios" id="session-radios"></div>
+          <span class="hint">ご都合のよい回を1つお選びください</span>
+          <p class="err">参加する日程を選んでください</p>
+        </div>
+
+        <div class="field" data-field="style">
+          <span class="label">参加方法<span class="req">必須</span></span>
+          <div class="radios cols2">
+            <label><input type="radio" name="style" value="会場"><span>会場<span class="sub">東京・南青山</span></span></label>
+            <label><input type="radio" name="style" value="オンライン"><span>オンライン<span class="sub">顔出し不要</span></span></label>
+          </div>
+          <p class="err">参加方法を選んでください</p>
+        </div>
+
+        <div class="field" data-field="name">
+          <label for="f-name">お名前<span class="req">必須</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="50" placeholder="例）美容 花子" required>
+          <p class="err">お名前を入力してください</p>
+        </div>
+
+        <div class="field" data-field="kana">
+          <label for="f-kana">フリガナ<span class="opt-badge">任意</span></label>
+          <input type="text" id="f-kana" name="kana" maxlength="50" placeholder="例）ビヨウ ハナコ">
+          <p class="err">フリガナをカタカナで入力してください</p>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="f-email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="例）hanako@example.com" required>
+          <span class="hint">確認メールと申込特典をお送りします</span>
+          <p class="err">メールアドレスの形式が正しくありません</p>
+        </div>
+
+        <div class="field" data-field="tel">
+          <label for="f-tel">電話番号<span class="opt-badge">任意</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例）090-1234-5678">
+          <span class="hint">当日の急な連絡にのみ使います</span>
+          <p class="err">電話番号を正しく入力してください（ハイフンあり・なし、どちらでも可）</p>
+        </div>
+
+        <div class="field" data-field="position">
+          <label for="f-position">現在のお立場<span class="opt-badge">任意</span></label>
+          <input type="text" id="f-position" name="position" maxlength="20" placeholder="例）店長、スタイリスト">
+        </div>
+
+        <div class="field" data-field="salon">
+          <label for="f-salon">勤務先サロン名<span class="opt-badge">任意</span></label>
+          <input type="text" id="f-salon" name="salon" autocomplete="organization" maxlength="100" placeholder="例）〇〇 hair 〇〇店">
+        </div>
+
+        <div class="field" data-field="question">
+          <label for="f-question">AIに任せたい作業・聞きたいこと<span class="opt-badge">任意</span></label>
+          <textarea id="f-question" name="question" maxlength="1000" placeholder="例）口コミ返信に毎回時間がかかっています"></textarea>
+          <span class="hint">いただいた内容は、当日の実演の参考にします</span>
+        </div>
+
+        <div class="field consent" data-field="consent">
+          <label>
+            <input type="checkbox" name="consent" value="同意する">
+            <span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します。ご入力の情報は、本講習の運営・ご連絡と、株式会社Beauty Growからの今後のイベント等のご案内（求人のご案内を含む場合があります）に利用します。</span>
+          </label>
+          <p class="err">内容をご確認のうえ、チェックを入れてください</p>
+        </div>
+
+        <button type="submit" class="btn" id="submit-btn">この内容で申し込む</button>
+
+        <!-- Honeypot (bots fill this, people never see it) -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- Hidden: tracking and timestamp -->
+        <input type="hidden" name="utm_source">
+        <input type="hidden" name="utm_medium">
+        <input type="hidden" name="utm_campaign">
+        <input type="hidden" name="utm_content">
+        <input type="hidden" name="applied_at">
+        <input type="hidden" name="test">
+      </form>
+    </div>
+
+    <p class="dm-note"><strong>InstagramのDMでも受け付けています</strong><br><a href="https://www.instagram.com/beautygrow_recruit/" target="_blank" rel="noopener">@beautygrow_recruit</a> に「AIイベントに参加希望」と送ってください。</p>
+    <a class="more" href="./">講習の詳しい内容はこちら</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="org">主催：株式会社Beauty Grow</p>
+    <p class="org-detail">代表 齋藤 光司｜東京都港区南青山1-15-9 第45興和ビル 8F</p>
+    <p><a href="https://beautygrow.co.jp/" target="_blank" rel="noopener">公式サイト</a>　｜　<a href="privacy.html">プライバシーポリシー</a></p>
+  </div>
+</footer>
+
+<script src="bonus.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Settings ===== */
+  var CONFIG = {
+    // Same receiver as index.html: entries go to the same sheet, so venue seats are counted across LP and flyer
+    endpoint: 'https://script.google.com/macros/s/AKfycbw2oxmzJh9FUDOhiZY07MSgYgoz3Y2hfarkSY_lFvlesEzuGOV4fQ2_TgYHwzlkogbH/exec',
+    thanksUrl: 'thanks.html',
+    // Used when the URL has no utm_* (e.g. someone types the address by hand)
+    defaultUtm: { utm_source: 'dm', utm_medium: 'flyer', utm_campaign: 'ai1201', utm_content: 'form' }
+  };
+
+  /* ===== Sessions: keep in sync with SESSIONS in index.html and gas/Code.gs ===== */
+  var SESSIONS = [
+    { id: '2026-12-08', md: '12/8', dow: '火', deadline: '2026-12-07T23:59:59+09:00' },
+    { id: '2026-12-22', md: '12/22', dow: '火', deadline: '2026-12-21T23:59:59+09:00' },
+    { id: '2027-01-13', md: '1/13', dow: '水', deadline: '2027-01-12T23:59:59+09:00' },
+    { id: '2027-01-26', md: '1/26', dow: '火', deadline: '2027-01-25T23:59:59+09:00' },
+    { id: '2027-02-09', md: '2/9', dow: '火', deadline: '2027-02-08T23:59:59+09:00' },
+    { id: '2027-02-24', md: '2/24', dow: '水', deadline: '2027-02-23T23:59:59+09:00' }
+  ];
+  var now = Date.now();
+  var openSessions = SESSIONS.filter(function (x) { return now <= new Date(x.deadline).getTime(); });
+
+  var form = document.getElementById('entry-form');
+  var btn = document.getElementById('submit-btn');
+  var msg = document.getElementById('form-msg');
+
+  // ?test=1: entry is recorded as test (not counted toward capacity)
+  if (/[?&]test=1(&|$)/.test(location.search)) {
+    form.elements.test.value = '1';
+    document.getElementById('test-banner').hidden = false;
+  }
+
+  /* ----- Bonus text (defined once in bonus.js) ----- */
+  var BONUS = window.LP_BONUS || {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bonus]'), function (el) {
+    el.textContent = BONUS[el.getAttribute('data-bonus')] || '';
+  });
+
+  /* ----- UTM: URL value, else the flyer defaults ----- */
+  var params = new URLSearchParams(location.search);
+  Object.keys(CONFIG.defaultUtm).forEach(function (key) {
+    form.elements[key].value = (params.get(key) || '').slice(0, 100) || CONFIG.defaultUtm[key];
+  });
+
+  /* ----- Session radios; past sessions are left out ----- */
+  var sessionRadios = document.getElementById('session-radios');
+  openSessions.forEach(function (x) {
+    var label = document.createElement('label');
+    var input = document.createElement('input');
+    input.type = 'radio'; input.name = 'session'; input.value = x.id;
+    var t = document.createElement('span');
+    t.textContent = x.md + '（' + x.dow + '）19:00〜21:00';
+    label.appendChild(input); label.appendChild(t);
+    sessionRadios.appendChild(label);
+  });
+  if (openSessions.length === 1) sessionRadios.querySelector('input').checked = true;
+  if (openSessions.length > 0 && openSessions.length < SESSIONS.length) {
+    document.getElementById('summary-dates').textContent = openSessions.map(function (x) {
+      return x.md + '（' + x.dow + '）';
+    }).join('・');
+  }
+
+  /* ----- Close the form after the last deadline ----- */
+  var isClosed = openSessions.length === 0;
+  if (isClosed) {
+    form.hidden = true;
+    document.getElementById('closed-msg').hidden = false;
+  }
+
+  /* ----- Validation (same rules as index.html and gas/Code.gs) ----- */
+  function toHalfWidth(s) {
+    return s.replace(/[０-９＠．－＋]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+            .replace(/[ー―‐−]/g, '-');
+  }
+  function hiraToKata(s) {
+    return s.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  }
+  var EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/;
+  var KANA_RE = /^[゠-ヿ\s　]+$/;
+
+  function setError(name, hasError) {
+    var el = form.querySelector('[data-field="' + name + '"]');
+    if (el) el.classList.toggle('has-error', hasError);
+    return !hasError;
+  }
+
+  function validate() {
+    var f = form.elements;
+    f.name.value = f.name.value.trim();
+    f.kana.value = hiraToKata(f.kana.value.trim());
+    f.email.value = toHalfWidth(f.email.value.trim());
+    f.tel.value = toHalfWidth(f.tel.value.trim());
+    var telDigits = f.tel.value.replace(/[\s\-()]/g, '');
+    var checks = [
+      setError('session', !form.querySelector('input[name="session"]:checked')),
+      setError('style', !form.querySelector('input[name="style"]:checked')),
+      setError('name', f.name.value === ''),
+      setError('kana', f.kana.value !== '' && !KANA_RE.test(f.kana.value)),
+      setError('email', !EMAIL_RE.test(f.email.value)),
+      setError('tel', telDigits !== '' && !/^0\d{9,10}$/.test(telDigits)),
+      setError('consent', !f.consent.checked)
+    ];
+    return checks.every(Boolean);
+  }
+
+  function clearFieldError(e) {
+    var field = e.target.closest('.field');
+    if (field) field.classList.remove('has-error');
+  }
+  form.addEventListener('input', clearFieldError);
+  form.addEventListener('change', clearFieldError);
+
+  function showMsg(text) {
+    msg.textContent = text;
+    msg.classList.add('is-show');
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ----- Submit ----- */
+  var sending = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending || isClosed) return;
+    msg.classList.remove('is-show');
+
+    if (!validate()) {
+      showMsg('入力内容をご確認ください。');
+      var first = form.querySelector('.has-error input, .has-error textarea');
+      if (first) first.focus({ preventScroll: true });
+      return;
+    }
+
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = '送信中です…';
+    form.elements.applied_at.value = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+
+    fetch(CONFIG.endpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(form))
+    }).then(function () {
+      // No 'ai_lp_submitted' flag here, so thanks.html does not send a Meta Lead for flyer entries
+      location.href = CONFIG.thanksUrl;
+    }).catch(function () {
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = 'この内容で申し込む';
+      showMsg('送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。');
+    });
+  });
+})();
+</script>
+</body>
+</html>
